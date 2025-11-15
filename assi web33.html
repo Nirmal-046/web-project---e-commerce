@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Corp - The Next Gen E-Commerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- COLOR PALETTE & TYPOGRAPHY --- */
+        :root {
+            --primary-blue: #007bff; /* Deep Blue for branding */
+            --secondary-green: #28a745; /* Green for success/buttons */
+            --background-light: #f4f7f6; /* Soft light background */
+            --card-white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #6c757d;
+            --error-red: #dc3545;
+            --accent-gold: gold;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h2 {
+            color: var(--primary-blue);
+            font-size: 2em;
+            font-weight: 700;
+            border-bottom: 3px solid var(--primary-blue);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* --- 1. Navigation Menu --- */
+        header {
+            background: linear-gradient(to right, #0056b3, var(--primary-blue));
+            color: var(--card-white);
+            padding: 10px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        nav .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: default;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+        nav ul li a {
+            color: var(--card-white);
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            transition: background-color 0.3s, color 0.3s;
+            border-radius: 4px;
+        }
+        nav ul li a:hover {
+            background-color: var(--card-white);
+            color: var(--primary-blue);
+        }
+        .user-actions a {
+            color: var(--card-white);
+            margin-left: 20px;
+            font-size: 1.4em;
+            transition: color 0.2s;
+        }
+        .user-actions a:hover {
+            color: #ffc107; /* Yellow accent on hover */
+        }
+        
+        /* --- Section and Card Styling --- */
+        section {
+            padding: 50px 0;
+            margin-top: 30px;
+            background-color: var(--card-white);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* --- Home/Hero Section (Illustrative) --- */
+        #home {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b3e5fc 100%);
+            text-align: center;
+            padding: 80px 20px;
+            border-radius: 12px;
+            margin-top: 0;
+        }
+        #home h2 {
+            color: #004d40;
+            border: none;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        #home p {
+            font-size: 1.2em;
+            color: #00796b;
+            margin-bottom: 30px;
+        }
+        .hero-button {
+            background-color: var(--secondary-green);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .hero-button:hover {
+            background-color: #1e7e34;
+            transform: scale(1.05);
+        }
+
+        /* --- Products Grid --- */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        .product-card {
+            background-color: var(--card-white);
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .product-card h3 {
+            color: var(--text-dark);
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+        .product-card .price {
+            font-size: 1.4em;
+            color: var(--error-red); /* Using red for emphasis on price/sale */
+            font-weight: 700;
+        }
+        .product-card button {
+            background-color: var(--secondary-green);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        .product-card button:last-child {
+            background-color: var(--primary-blue);
+            margin-left: 10px;
+        }
+        .product-card button:hover {
+            opacity: 0.8;
+        }
+        
+        /* --- 2. Form Styling and Validation --- */
+        .auth-form {
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background-color: #fafafa;
+        }
+        .auth-form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .auth-form input:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+        .auth-form button {
+            background-color: var(--secondary-green);
+            font-weight: 600;
+            padding: 12px;
+            margin-top: 25px;
+        }
+        .validation-error {
+            color: var(--error-red);
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- 3. User Data Display Sections --- */
+        .data-card {
+            background-color: var(--card-white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--primary-blue); /* Visual indicator */
+            transition: background-color 0.3s;
+        }
+        /* Order status specific styling */
+        .data-card p:first-of-type {
+            font-weight: 600;
+        }
+        .delivered { color: var(--secondary-green); font-weight: 700; }
+        .intransit { color: var(--primary-blue); font-weight: 700; }
+
+        /* Review Styling */
+        #comments-reviews .data-card {
+            border-left-color: #ffc107;
+        }
+        .rating {
+            color: var(--accent-gold);
+            font-size: 1.1em;
+            margin-left: 5px;
+        }
+
+        /* Reporting Options */
+        .report-option {
+            background-color: var(--background-light);
+            padding: 15px;
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        .report-option i {
+            margin-right: 15px;
+            font-size: 1.3em;
+            color: var(--primary-blue);
+        }
+        .report-option:hover {
+            background-color: #e3e6e8;
+            border-color: var(--primary-blue);
+        }
+
+        /* Footer (Illustrative) */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--background-light);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 5px solid var(--secondary-green);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">E-Corp <i class="fas fa-bolt"></i></div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Product Items</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+            <div class="user-actions">
+                <a href="#auth" title="Account"><i class="fas fa-user"></i></a>
+                <a href="#orders" title="Orders"><i class="fas fa-box"></i></a>
+                <a href="#wishlist" title="Wishlist"><i class="fas fa-heart"></i></a>
+                <a href="#cart" title="Shopping Cart"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="home">
+            <h2>Welcome to the E-Corp Digital Marketplace!</h2>
+            <p>Discover millions of products, delivered with speed and security.</p>
+            <a href="#products" class="hero-button">Shop Best Sellers Now <i class="fas fa-arrow-right"></i></a>
+        </section>
+        
+        <section id="products">
+            <h2><i class="fas fa-star"></i> Featured Product Items</h2>
+            <div class="data-grid">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200x150?text=Laptop+Pro" alt="Laptop Pro" style="width: 100%; border-radius: 4px;">
+                    <h3>Laptop Pro 2024</h3>
+                    <p class="price">$1299.00</p>
+                    <p style="color: var(--text-light);">High-performance computing for professionals.</p>
+                    <button>Add to Cart</button> <button><i class="fas fa-heart"></i></button>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200x150?text=Wireless+Earbuds" alt="Wireless Earbuds" style="width: 100%; border-radius: 4px;">
+                    <h3>Aura Wireless Earbuds</h3>
+                    <p class="price">$79.99</p>
+                    <p style="color: var(--text-light);">Noise-cancelling audio experience.</p>
+                    <button>Add to Cart</button> <button><i class="fas fa-heart"></i></button>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200x150?text=Coffee+Maker" alt="Coffee Maker" style="width: 100%; border-radius: 4px;">
+                    <h3>Smart Coffee System</h3>
+                    <p class="price">$149.50</p>
+                    <p style="color: var(--text-light);">Wake up to freshly brewed coffee.</p>
+                    <button>Add to Cart</button> <button><i class="fas fa-heart"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="auth">
+            <h2><i class="fas fa-lock"></i> Account Access</h2>
+            
+            <div class="auth-form" id="login-form-container">
+                <h3>Login</h3>
+                <form id="login-form">
+                    <label for="login-email"><i class="fas fa-envelope"></i> Email:</label>
+                    <input type="email" id="login-email" required placeholder="Enter your email">
+                    <div class="validation-error" id="login-email-error">Invalid email format.</div>
+                    
+                    <label for="login-password"><i class="fas fa-key"></i> Password:</label>
+                    <input type="password" id="login-password" required placeholder="Enter your password">
+                    <div class="validation-error" id="login-password-error">Password must be at least 6 characters.</div>
+                    
+                    <button type="submit">Log In</button>
+                </form>
+                <p class="form-switch">New user? <a href="#" onclick="showRegisterForm()" style="color: var(--primary-blue);">Register here</a></p>
+            </div>
+
+            <div class="auth-form" id="register-form-container" style="display: none;">
+                <h3>Register</h3>
+                <form id="register-form">
+                    <label for="reg-username"><i class="fas fa-user-plus"></i> Username:</label>
+                    <input type="text" id="reg-username" required placeholder="Choose a unique username">
+                    <div class="validation-error" id="reg-username-error">Username must be 3+ characters and alphanumeric.</div>
+                    
+                    <label for="reg-email"><i class="fas fa-envelope"></i> Email:</label>
+                    <input type="email" id="reg-email" required placeholder="Enter a valid email">
+                    <div class="validation-error" id="reg-email-error">Invalid email format.</div>
+                    
+                    <label for="reg-password"><i class="fas fa-lock"></i> Password:</label>
+                    <input type="password" id="reg-password" required placeholder="Minimum 8 characters">
+                    <div class="validation-error" id="reg-password-error">Password must be 8+ characters.</div>
+                    
+                    <button type="submit">Register Account</button>
+                </form>
+                <p class="form-switch">Already have an account? <a href="#" onclick="showLoginForm()" style="color: var(--primary-blue);">Login here</a></p>
+            </div>
+        </section>
+        
+        <section id="orders">
+            <h2><i class="fas fa-shipping-fast"></i> Your Orders List</h2>
+            <div class="data-grid">
+                <div class="data-card">
+                    <h3>Order #ECP-8765</h3>
+                    <p>Status: <span class="delivered">Delivered</span> | Date: 2024-09-01 | Total: $125.00</p>
+                    <p style="color: var(--text-light); font-size: 0.9em;">View Invoice</p>
+                </div>
+                <div class="data-card">
+                    <h3>Order #ECP-9123</h3>
+                    <p>Status: <span class="intransit">In Transit</span> | Date: 2024-10-15 | Total: $49.99</p>
+                    <p style="color: var(--text-light); font-size: 0.9em;">Track Shipment</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="wishlist">
+            <h2><i class="fas fa-heart"></i> Your Saved Items (Wishlist)</h2>
+            <div class="data-grid">
+                <div class="data-card">
+                    <h3>Smart Watch X4</h3>
+                    <p class="price">$299.00</p>
+                    <p style="color: var(--secondary-green); font-weight: 600;">Available</p>
+                    <button style="background-color: var(--secondary-green);">Move to Cart</button>
+                </div>
+                <div class="data-card">
+                    <h3>Noise Cancelling Headset</h3>
+                    <p class="price">$149.00</p>
+                    <p style="color: var(--error-red); font-weight: 600;">Low Stock</p>
+                    <button style="background-color: var(--primary-blue);">Notify Me</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="comments-reviews">
+            <h2><i class="fas fa-comments"></i> Latest Reviews</h2>
+            <div class="data-grid">
+                <div class="data-card">
+                    <p><strong>User A</strong> <span class="rating">★★★★★ (5/5)</span></p>
+                    <p style="font-style: italic;">"Great product quality, fast delivery! Highly recommended."</p>
+                </div>
+                <div class="data-card">
+                    <p><strong>User B</strong> <span class="rating">★★★☆☆ (3/5)</span></p>
+                    <p style="font-style: italic;">"Decent, but the color was slightly different than expected."</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="customer-care">
+            <h2><i class="fas fa-life-ring"></i> Customer Care & Support</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Choose a quick action or find detailed help.</p>
+            
+            <div class="auth-form" style="max-width: 600px;">
+                <div class="report-option" onclick="alert('Creating a new ticket for Product Information issue...')">
+                    <i class="fas fa-info-circle"></i> Report Incorrect Product Information
+                </div>
+                <div class="report-option" onclick="alert('Creating a new ticket for Fraudulent Activity...')">
+                    <i class="fas fa-exclamation-triangle"></i> Report Fraudulent/Seller Activity
+                </div>
+                <div class="report-option" onclick="alert('Redirecting to Technical Support...')">
+                    <i class="fas fa-bug"></i> Report Technical Issue
+                </div>
+                <div class="report-option" onclick="alert('Opening Live Chat...')" style="border-left-color: var(--secondary-green);">
+                    <i class="fas fa-comment-alt"></i> **Start Live Chat Support**
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2><i class="fas fa-map-marker-alt"></i> Contact Us</h2>
+            <p style="text-align: center;">For general inquiries, please email us at <a href="mailto:support@ecorp.com" style="color: var(--primary-blue); font-weight: 600;">support@ecorp.com</a>.</p>
+        </section>
+        
+        <section id="about">
+            <h2><i class="fas fa-building"></i> About Us</h2>
+            <p style="text-align: center;">E-Corp has been providing quality products to customers worldwide since 2020. Our mission is to connect you with the best goods globally.</p>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 E-Corp E-Commerce Portal. All rights reserved.
+    </footer>
+
+    <script>
+        // --- CLIENT-SIDE VALIDATION LOGIC (UNCHANGED from original for functionality) ---
+
+        function showRegisterForm() {
+            document.getElementById('login-form-container').style.display = 'none';
+            document.getElementById('register-form-container').style.display = 'block';
+        }
+
+        function showLoginForm() {
+            document.getElementById('login-form-container').style.display = 'block';
+            document.getElementById('register-form-container').style.display = 'none';
+        }
+        
+        function validateForm(formId) {
+            let isValid = true;
+            const form = document.getElementById(formId);
+            
+            const emailInput = form.querySelector('input[type="email"]');
+            const passwordInput = form.querySelector('input[type="password"]');
+            const usernameInput = form.querySelector('#reg-username');
+
+            // 1. Email Validation (Basic Regex)
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailInput) {
+                const emailError = document.getElementById(formId.replace('-form', '-email') + '-error');
+                if (!emailRegex.test(emailInput.value)) {
+                    emailError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    emailError.style.display = 'none';
+                }
+            }
+
+            // 2. Password Validation (Min Length 6/8)
+            if (passwordInput) {
+                const minLength = formId === 'login-form' ? 6 : 8;
+                const passwordError = document.getElementById(formId.replace('-form', '-password') + '-error');
+                if (passwordInput.value.length < minLength) {
+                    passwordError.innerHTML = 'Password must be at least ' + minLength + ' characters.';
+                    passwordError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    passwordError.style.display = 'none';
+                }
+            }
+            
+            // 3. Username Validation (Register Form only)
+            if (usernameInput) {
+                const usernameError = document.getElementById('reg-username-error');
+                const usernameRegex = /^[a-zA-Z0-9]{3,}$/; 
+                if (!usernameRegex.test(usernameInput.value)) {
+                    usernameError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    usernameError.style.display = 'none';
+                }
+            }
+            
+            return isValid;
+        }
+
+        // Attach event listener to Login Form
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            if (validateForm('login-form')) {
+                alert('Login successful! (Simulated - Ready to send data to the server)');
+            } else {
+                alert('Please correct the errors in the login form.');
+            }
+        });
+
+        // Attach event listener to Register Form
+        document.getElementById('register-form').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            if (validateForm('register-form')) {
+                alert('Registration successful! (Simulated - Ready to send data to the server)');
+            } else {
+                alert('Please correct the errors in the registration form.');
+            }
+        });
+    </script>
+</body>
+</html>
